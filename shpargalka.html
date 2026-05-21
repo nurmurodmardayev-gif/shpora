@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Educator — Shpargalka</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #1a1a2e;
+    --accent: #4f46e5;
+    --accent-light: #818cf8;
+    --bg: #f8f9fc;
+    --card: #ffffff;
+    --text: #1e1e2e;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --highlight: #fef3c7;
+    --highlight-text: #92400e;
+    --tag-bg: #ede9fe;
+    --tag-text: #4338ca;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent-light); }
+  .stats {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: #a5b4fc;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #searchInput::placeholder { color: rgba(255,255,255,0.5); }
+  #searchInput:focus {
+    border-color: var(--accent-light);
+    background: rgba(255,255,255,0.15);
+  }
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+  }
+  #resultCount {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #a5b4fc;
+    min-height: 1.2em;
+  }
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .filter-btn {
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem 3rem;
+  }
+  .module-section {
+    margin-bottom: 2.5rem;
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .module-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .mod-1 { background: #dbeafe; color: #1e40af; }
+  .mod-2 { background: #d1fae5; color: #065f46; }
+  .mod-3 { background: #fce7f3; color: #9d174d; }
+  .module-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .lesson-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: #c7d2fe; }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .lesson-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ln-1 { background: #dbeafe; color: #1e40af; }
+  .ln-2 { background: #d1fae5; color: #065f46; }
+  .ln-3 { background: #fce7f3; color: #9d174d; }
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    flex: 1;
+    color: var(--text);
+  }
+  .card-toggle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .card.open .card-toggle { transform: rotate(180deg); }
+  .card-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+  .section-item {
+    margin-top: 1rem;
+  }
+  .section-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .content-text {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #374151;
+  }
+  .content-text p { margin-bottom: 0.6rem; }
+  .content-text ul, .content-text ol {
+    padding-left: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .content-text li { margin-bottom: 0.25rem; }
+  .content-text strong { font-weight: 600; color: var(--text); }
+  mark {
+    background: var(--highlight);
+    color: var(--highlight-text);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    margin: 0.15rem;
+  }
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+  .no-results-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .quiz-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+  }
+  .quiz-q {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0369a1;
+    margin-bottom: 0.4rem;
+  }
+  .quiz-a {
+    font-size: 0.82rem;
+    color: #065f46;
+    background: #d1fae5;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    display: inline-block;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo">📚 IT Educator <span>Shpargalka</span></div>
+      <div class="stats" id="globalStats">3 modul · 16 dars</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Mavzu qidiring... (masalan: DNS, phishing, bulut, LMS, OSI...)" autocomplete="off">
+    </div>
+    <div id="resultCount"></div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Hammasi</button>
+      <button class="filter-btn" data-filter="mod1">1-Modul: Raqamlashtirish</button>
+      <button class="filter-btn" data-filter="mod2">2-Modul: Tarmoq asoslari</button>
+      <button class="filter-btn" data-filter="mod3">3-Modul: Kiberxavfsizlik</button>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+
+<!-- ======= MODUL 1 ======= -->
+<div class="module-section" data-module="mod1">
+  <div class="module-header">
+    <span class="module-badge mod-1">1-Modul</span>
+    <span class="module-title">Raqamlashtirish va zamonaviy texnologiyalar</span>
+    <span class="lesson-count">6 dars</span>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">1</span>
+        <span class="card-title">Raqamlashtirish nima? Dunyo va O'zbekistonda</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Asosiy ta'rif</div>
+          <div class="content-text">
+            <p><strong>Raqamlashtirish (digitalization)</strong> — bu hayot va ishlab chiqarishning turli sohalariga zamonaviy raqamli texnologiyalarni joriy etishdir.</p>
+            <p>Gartner ta'rifiga ko'ra: biznes modelini o'zgartirish va yangi imkoniyatlarni taqdim etish uchun raqamli texnologiyalardan foydalanish.</p>
+            <p><strong>Raqamli transformatsiya piramidasi</strong>: Digitization (raqamga o'tkazish) → Digitalization (raqamlashtirish) → Digital Transformation (raqamli transformatsiya)</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌍 Qo'llanish sohalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Maishiy hayot:</strong> Wi-Fi boshqariladigan qurilmalar, aqlli uy, signalizatsiya</li>
+              <li><strong>Ishlab chiqarish:</strong> Mashinaviy ko'rish, video tahlil, xavfsizlik nazorati</li>
+              <li><strong>Davlat:</strong> Onlayn xizmatlar, hujjatlashtirish, qog'ozbozlikni kamaytirish</li>
+              <li><strong>Ta'lim:</strong> Elektron platformalar, onlayn kurslar, masofaviy o'qitish</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🇺🇿 O'zbekistonda raqamlashtirish</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Raqamli Toshkent 2030</strong> — PQ-4642 (17.03.2020)</li>
+              <li><strong>Raqamli O'zbekiston — 2030</strong> — PF-6079 (05.10.2020)</li>
+              <li><strong>Bir million dasturchi</strong> loyihasi</li>
+              <li>HEMIS, Elektron kundalik, Onlayn maktab, Yagona test tizimi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔑 Asosiy yo'nalishlar</div>
+          <div class="content-text">
+            <ol>
+              <li>Yangi raqamli biznes modeli ishlab chiqish</li>
+              <li>Raqamli tovarlar va xizmatlar yaratish</li>
+              <li>Ma'lumotlarni yig'ish, saqlash va qayta ishlashni avtomatlashtirish</li>
+              <li>Robot va elektron hujjat aylanishidan foydalanish</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savollari</div>
+          <div class="quiz-box">
+            <div class="quiz-q">PQ-4642-sonli qaror qaysi loyihaga asos soldi?</div>
+            <div class="quiz-a">✅ Raqamli Toshkent 2030</div>
+          </div>
+          <div class="quiz-box" style="margin-top:0.5rem">
+            <div class="quiz-q">"Aqlli" tizimlar nosoz detallarni aniqlash uchun qanday texnologiya ishlatadi?</div>
+            <div class="quiz-a">✅ Mashinaviy ko'rish</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">2</span>
+        <span class="card-title">Bulutli texnologiyalar (Cloud Computing)</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Ta'rif</div>
+          <div class="content-text">
+            <p><strong>Bulutli texnologiyalar (cloud computing)</strong> — raqamli ma'lumotlarga taqsimlangan ishlov berish texnologiyalari bo'lib, kompyuter resurslari Internet foydalanuvchisiga onlayn xizmat sifatida taqdim etiladi.</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🏗️ Xizmat turlari (mijoz imkoniyatlari)</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>IaaS</strong> (Infrastructure as a Service) — Virtual serverlar, tarmoq, xotira. Misol: AWS, Google Cloud, Azure, Yandex Cloud</li>
+              <li><strong>PaaS</strong> (Platform as a Service) — Ishlab chiqish muhiti, neyron tarmoqlar o'qitish. Misol: AWS Lambda, Kubernetes</li>
+              <li><strong>SaaS</strong> (Software as a Service) — Tayyor dasturiy ta'minot. Misol: Gmail, Figma, SAP CRM</li>
+              <li><strong>BaaS</strong> — Avtomatik zaxira nusxalar (AWS Backup)</li>
+              <li><strong>DRaaS</strong> — Tiklash xizmati (VMware Site Recovery)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 Foydalanish turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Ommaviy bulut (Public cloud)</strong> — Ko'plab foydalanuvchilar birgalikda</li>
+              <li><strong>Xususiy bulut (Private cloud)</strong> — Faqat bitta tashkilot uchun</li>
+              <li><strong>Gibrid bulut (Hybrid cloud)</strong> — Ommaviy + xususiyning afzalliklari</li>
+              <li><strong>Hamjamiyat buluti (Community cloud)</strong> — Mushtarak muammolari bo'lgan hamjamiyat</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">✅ Afzalliklari / ❌ Kamchiliklari</div>
+          <div class="content-text">
+            <p><strong>Afzalliklari:</strong> Xarajatlarni kamaytirish, ma'lumotlar xavfsizligi, miqyoslashtirish, mobil kirish, favqulodda tiklash, nazorat darajasi</p>
+            <p><strong>Kamchiliklari:</strong> Ishdagi uzilishlar, xavfsizlik xavfi, bitta yetkazuvchiga bog'liq, foydalanuvchi nazoratining cheklanganligi</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📅 Qisqacha tarix</div>
+          <div class="content-text">
+            <ul>
+              <li>1970 — Liklayderning g'oyasi (ARPANET)</li>
+              <li>2006 — Amazon Web Services paydo bo'ldi</li>
+              <li>2008 — Google App Engine (birinchi PaaS)</li>
+              <li>2010-yillar — Microsoft Azure, Google Cloud</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savollari</div>
+          <div class="quiz-box">
+            <div class="quiz-q">Cloud computing tarjimasi qanday?</div>
+            <div class="quiz-a">✅ Bulutli hisoblash</div>
+          </div>
+          <div class="quiz-box" style="margin-top:0.5rem">
+            <div class="quiz-q">Mijoz foydalanishi bilan farqlanadigan bulutli xizmatlar?</div>
+            <div class="quiz-a">✅ Ommaviy, Xususiy, Gibrid, Hamjamoyat bulutlari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">3</span>
+        <span class="card-title">Sun'iy intellekt (AI) — Evolyutsiya va turlar</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📅 Tarixiy rivojlanish</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>1940-1960:</strong> Kibernetika, neyronlar matematikasi; 1956 — Dartmut konferentsiyasi, Jon Makkarti "Sun'iy intellekt" atamasi</li>
+              <li><strong>1960-80:</strong> Ekspert tizimlari, yuqori qiziqish</li>
+              <li><strong>1980-90:</strong> "Sun'iy intellekt qishi" — moliyalashtirish kamaydi</li>
+              <li><strong>1997:</strong> Deep Blue shaxmat chempionini yengdi</li>
+              <li><strong>2011:</strong> Watson Jeopardy g'olib; <strong>2016:</strong> AlphaGo Go chempionini yengdi</li>
+              <li><strong>2022:</strong> ChatGPT — 2 oyda 100 mln foydalanuvchi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔑 Asosiy tushunchalar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Machine Learning (ML)</strong> — aniq dasturlashtirilmasdan o'rganish</li>
+              <li><strong>Artificial Neural Networks</strong> — inson miyasiga o'xshash tarzda o'rganish</li>
+              <li><strong>Deep Learning</strong> — ML ning bir turi, murakkab qonuniyatlarni aniqlaydi</li>
+              <li><strong>NLP</strong> (Natural Language Processing) — tabiiy tilni qayta ishlash</li>
+              <li><strong>Computer Vision</strong> — kompyuterning ko'rish qobiliyati</li>
+              <li><strong>Generative AI</strong> — matn, rasm, musiqa yaratadi</li>
+              <li><strong>LLM</strong> (Large Language Models) — katta til modellari (GPT asosi)</li>
+              <li><strong>Prompt</strong> — sun'iy intellektga beriladigan ko'rsatma</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">💡 Samarali Prompt yozish</div>
+          <div class="content-text">
+            <ul>
+              <li>Aniq va batafsil ko'rsatmalar bering</li>
+              <li>Kontekstual ma'lumot qo'shing</li>
+              <li>Natija namunasidan foydalaning</li>
+              <li>Turli so'rovlar bilan tajriba o'tkazing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savoli</div>
+          <div class="quiz-box">
+            <div class="quiz-q">NLP nima?</div>
+            <div class="quiz-a">✅ Natural Language Processing — tabiiy tilni qayta ishlash</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">4</span>
+        <span class="card-title">LMS — Ta'limni boshqarish tizimi</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 LMS nima?</div>
+          <div class="content-text">
+            <p><strong>LMS</strong> = Learning Management System = Ta'limni boshqarish tizimi</p>
+            <p><strong>L</strong> — Learning (ta'lim): Yagona bilim bazasi</p>
+            <p><strong>M</strong> — Management (boshqaruv): Kurslar va o'quvchilarni boshqarish</p>
+            <p><strong>S</strong> — System (tizim): Barcha jarayonlarni avtomatlashtirish</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📚 Mashhur LMS tizimlari</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Google Classroom</strong> — bepul, Google xizmatlari integratsiyasi</li>
+              <li><strong>Moodle</strong> — bepul, ochiq kodli, 100+ til, 1500+ plagin</li>
+              <li><strong>iSpring Learn</strong> — biznes uchun, Rossiyada ishlab chiqilgan</li>
+              <li><strong>Schoology</strong> — hamkorlikda ishlash, ta'lim boshqaruvi</li>
+              <li><strong>Canvas</strong> — universitetlar uchun, ochiq API</li>
+              <li><strong>Blackboard Learn</strong> — oliy ta'lim uchun</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">💾 LMS turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Server versiyasi</strong> — kompaniyaning o'z serverlarida, bir martalik to'lov</li>
+              <li><strong>Bulutli versiya</strong> — Internet orqali, oylik/yillik obuna</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📅 Tarix</div>
+          <div class="content-text">
+            <ul>
+              <li>1960 — E-learning boshlanishi</li>
+              <li>1991 — EKKO (birinchi to'liq LMS, Norvegiya NKI)</li>
+              <li>2020-2021 — COVID tufayli jadal rivojlanish</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savollari</div>
+          <div class="quiz-box">
+            <div class="quiz-q">LMS fayl almashuvchi dasturlardan farqi nima?</div>
+            <div class="quiz-a">✅ LMS o'quv jarayonini boshqaruvchi va avtomatlashtiradigan tizim, faqat fayllar to'plami emas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">5</span>
+        <span class="card-title">iSpring Suite va Autoplay Media Studio</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 iSpring Suite</div>
+          <div class="content-text">
+            <p>PowerPoint asosida interaktiv ta'lim kurslarini yaratish vositasi</p>
+            <ul>
+              <li><strong>QuizMaker</strong> — viktorinalar va testlar yaratish</li>
+              <li><strong>TalkMaster</strong> — dialog simulyatsiyalari</li>
+              <li>Multimedia integratsiyasi (video, audio, animatsiya)</li>
+              <li>HTML5 va <strong>SCORM</strong> formatida eksport</li>
+              <li>LMS tizimlar bilan integratsiya</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🎬 Autoplay Media Studio</div>
+          <div class="content-text">
+            <p>Interaktiv multimedia ilovalarini yaratish vositasi</p>
+            <ul>
+              <li>Drag-and-drop interfeys</li>
+              <li><strong>Lua</strong> skript tili orqali murakkab ssenariylar</li>
+              <li>EXE formatida eksport (mustaqil ilovalar)</li>
+              <li>Reklama, CD, ta'lim disklari uchun</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">⚡ Taqqoslash</div>
+          <div class="content-text">
+            <p><strong>iSpring</strong> → O'qituvchilar, korporativ treninglar, LMS bilan integratsiya</p>
+            <p><strong>Autoplay</strong> → Mustaqil multimedia ilovalar, murakkab interaktivlik</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savollari</div>
+          <div class="quiz-box">
+            <div class="quiz-q">iSpring Suite QuizMaker testni qanday formatda eksport qiladi?</div>
+            <div class="quiz-a">✅ HTML5 va SCORM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-1">6</span>
+        <span class="card-title">Formativ baholash vositalari: Kahoot, Quizizz, Flippity, Canva</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Formativ baholash nima?</div>
+          <div class="content-text">
+            <p>O'quv jarayoni davomida amalga oshiriladigan baholash (summativ baholashdan farqi: o'quv oxirida o'tkaziladi)</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🎮 Kahoot!</div>
+          <div class="content-text">
+            <ul>
+              <li>Viktorinalar, so'rovnomalar, o'yin darslar</li>
+              <li>O'yinlashtirish: <strong>ballar, yetakchilar jadvali, animatsiyalar</strong></li>
+              <li>Real vaqt rejimida interaktiv darslar</li>
+              <li>Guruh bo'lib ishtirok etish imkoniyati</li>
+              <li>Tahlil va hisobotlar</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📊 Quizizz</div>
+          <div class="content-text">
+            <ul>
+              <li>Viktorinalar, testlar, darslar, fleshkartalar</li>
+              <li>Interaktiv videolar — savol qo'shish mumkin</li>
+              <li>Turli qurilmalarda (smartfon, planshet, kompyuter)</li>
+              <li>O'z sur'atida o'qish imkoniyati</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🃏 Flippity</div>
+          <div class="content-text">
+            <ul>
+              <li>Google Jadvallariga asoslangan shablonlar</li>
+              <li>Kartochkalar, viktorinalar, Bingo o'yinlari</li>
+              <li>Qo'shimcha dastur o'rnatish shart emas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🎨 Canva</div>
+          <div class="content-text">
+            <ul>
+              <li>Onlayn grafik dizayn platformasi</li>
+              <li>Taqdimotlar, infografikalar, plakatlar, bukletlar</li>
+              <li>PDF, PNG, JPG formatlarida saqlash</li>
+              <li>Hamkorlikda ishlash (real vaqt)</li>
+              <li>Bepul versiya mavjud</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">❓ Test savollari</div>
+          <div class="quiz-box">
+            <div class="quiz-q">Kahoot platformasining o'yinlashtirish funksiyasi nima beradi?</div>
+            <div class="quiz-a">✅ Ballar, yetakchilar jadvali va animatsiyalar</div>
+          </div>
+          <div class="quiz-box" style="margin-top:0.5rem">
+            <div class="quiz-q">Quizizz qanday qurilmalarda mavjud?</div>
+            <div class="quiz-a">✅ Smartfon va planshetlarda, turli qurilmalarda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+</div><!-- /module 1 -->
+
+<!-- ======= MODUL 2 ======= -->
+<div class="module-section" data-module="mod2">
+  <div class="module-header">
+    <span class="module-badge mod-2">2-Modul</span>
+    <span class="module-title">Tarmoq asoslari</span>
+    <span class="lesson-count">5 dars</span>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card" data-module="mod2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-2">1</span>
+        <span class="card-title">Tarmoq protokollari va modellari (OSI, TCP/IP)</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Protokol nima?</div>
+          <div class="content-text">
+            <p><strong>Protokol</strong> — ma'lumotlar tarmoqda qanday uzatilishi va qabul qilinishini belgilaydigan qoidalar va bitimlarning standart to'plami. Xabarlar formatini, jo'natish tartibini va qayta ishlash usullarini belgilaydi.</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🏗️ OSI Modeli (7 qatlam)</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Physical (Jismoniy)</strong> — Elektr signallari, kabellar. Protokollar: Ethernet, USB, DSL</li>
+              <li><strong>Data Link (Kanal)</strong> — MAC manzillar, ishonchli uzatish. Protokollar: Ethernet, PPP, ARP</li>
+              <li><strong>Network (Tarmoq)</strong> — IP manzillash, yo'naltirish. Protokollar: IP, ICMP</li>
+              <li><strong>Transport</strong> — Ishonchli/ishonchsiz uzatish. Protokollar: TCP, UDP</li>
+              <li><strong>Session (Seans)</strong> — Ulanishlarni boshqarish. Protokollar: NetBIOS, RPC</li>
+              <li><strong>Presentation (Taqdimot)</strong> — Shifrlash, siqish. Protokollar: JPEG, ASCII, SSL/TLS</li>
+              <li><strong>Application (Ilova)</strong> — Foydalanuvchi interfeysi. Protokollar: HTTP, FTP, SMTP</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 TCP/IP Modeli (4 qatlam)</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Network Interface (Tarmoq interfeysi)</strong> — Ethernet, ARP, PPP</li>
+              <li><strong>Internet</strong> — IP, ICMP</li>
+              <li><strong>Transport</strong> — TCP, UDP</li>
+              <li><strong>Application</strong> — HTTP, FTP, SMTP, DNS</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🏛️ Standartlashtiruvchi tashkilotlar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>ISO</strong> — Xalqaro standartlashtirish tashkiloti (ISO/IEC 27001)</li>
+              <li><strong>IEEE</strong> — 802.3 (Ethernet), 802.11 (Wi-Fi)</li>
+              <li><strong>IETF</strong> — TCP, IP, HTTP protokollarini yaratadi; RFC nashr etadi</li>
+              <li><strong>ITU</strong> — BMT ning telekommunikatsiya muassasasi; 3G, IMT-2000</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📦 Inkapsulyatsiya va Dekapsulyatsiya</div>
+          <div class="content-text">
+            <p><strong>Inkapsulyatsiya</strong> — yuboruvchi tomonda: har bir qatlam ma'lumotga sarlavha qo'shadi (ma'lumot → segment → paket → freym)</p>
+            <p><strong>Dekapsulyatsiya</strong> — qabul qiluvchi tomonda: teskari jarayon, sarlavhalar olib tashlanadi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-2">2</span>
+        <span class="card-title">Tarmoqlarning hayotimizga ta'siri va komponentlar</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">🌍 Tarmoqlar ta'siri sohalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Ijtimoiy munosabatlar:</strong> Facebook, Instagram, WhatsApp, Telegram</li>
+              <li><strong>Ta'lim:</strong> LMS, Zoom, Coursera, Khan Academy, Udemy</li>
+              <li><strong>Biznes:</strong> VPN, bulutli texnologiyalar, elektron tijorat (Amazon, Alibaba)</li>
+              <li><strong>Ko'ngil ochar:</strong> Netflix, Spotify, YouTube, onlayn o'yinlar</li>
+              <li><strong>Tibbiyot:</strong> Teletibbiyot, IoT, ma'lumotlar almashish</li>
+              <li><strong>Iqtisodiyot:</strong> Fintech, onlayn-banking, kriptovalyutalar</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔧 Asosiy tarmoq qurilmalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Router (yo'naltiruvchi)</strong> — Turli tarmoqlar o'rtasida paketlarni yo'naltiradi; LAN↔Internet</li>
+              <li><strong>Switch (kommutator)</strong> — LAN ichidagi qurilmalarni ulaydi; MAC manzillar asosida</li>
+              <li><strong>Access Point (AP)</strong> — Wi-Fi ta'minlaydi; router/switchga ulanadi</li>
+              <li><strong>Server</strong> — Resurs va xizmatlar beradi (fayl, web, pochta server)</li>
+              <li><strong>Mijoz qurilmalari</strong> — PC, smartfon, planshet, IP-telefon</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔌 Ma'lumot uzatish vositalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>UTP/STP kabel</strong> — 100m gacha, lokal tarmoq</li>
+              <li><strong>Koaksial kabel</strong> — Kabel modem orqali internet</li>
+              <li><strong>Optik tolali</strong> — Katta masofa, yuqori tezlik, elektromagnit chidamli</li>
+              <li><strong>Wi-Fi</strong> — Bir necha o'n metr, simsiz LAN</li>
+              <li><strong>Bluetooth</strong> — Qisqa masofa, PAN</li>
+              <li><strong>Sun'iy yo'ldosh</strong> — Chekka hududlar uchun</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📐 Tarmoq diagrammalari</div>
+          <div class="content-text">
+            <p><strong>Jismoniy chizma</strong> — Qurilmalarning haqiqiy joylashuvi va kabel ulanishlari</p>
+            <p><strong>Mantiqiy chizma</strong> — IP manzillar, VLAN, protokollar, yo'nalishlar</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📏 Tarmoq turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>LAN (Local Area Network)</strong> — Cheklangan hudud (ofis, maktab, uy); 10 Gbit/s gacha</li>
+              <li><strong>WAN (Wide Area Network)</strong> — Keng hudud (mamlakat, qit'a, dunyo); murakkab boshqaruv</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🛡️ Ishonchli tarmoqning 4 jihati</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Fault Tolerance</strong> — Rad etish bardoshliligi: zaxira yo'llar, Failover, Load Balancing</li>
+              <li><strong>QoS</strong> (Quality of Service) — Trafik ustuvorligi: VoIP, videokonferensiya</li>
+              <li><strong>Security</strong> — Firewall, shifrlash, VPN, IPS/IDS</li>
+              <li><strong>Scalability</strong> — Kengayuvchanlik: yangi qurilmalar qo'shish imkoniyati</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔐 Internetga ulanish turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>DSL</strong> — Telefon liniyasi, 1-100 Mbit/s</li>
+              <li><strong>Optik tolali</strong> — 1 Gbit/s+, eng ishonchli</li>
+              <li><strong>Koaksial</strong> — 1 Gbit/s gacha, zig'ir vaqtlarda sekinlashishi mumkin</li>
+              <li><strong>Wi-Fi</strong> — Wi-Fi 6 bilan 9.6 Gbit/s gacha</li>
+              <li><strong>4G/5G</strong> — Mobil, 5G — 10 Gbit/s+ ga qadar</li>
+              <li><strong>Sun'iy yo'ldosh</strong> — 150 Mbit/s, yuqori ping</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔐 Tarmoq xavfsizligi choralari</div>
+          <div class="content-text">
+            <p><strong>Himoya usullari:</strong> Firewall (apparat/dasturiy/NGFW), VPN (shifrlangan kanal), IPS/IDS (bosqinlarni aniqlash/oldini olish)</p>
+            <p><strong>Tahdidlar:</strong> DDoS, Fishing, Malware, Zero-day, Insider threats</p>
+            <p><strong>Tavsiyalar:</strong> Dasturlarni yangilash, murakkab parol + 2FA, VPN ishlatish, shubhali havolalarni ochmang</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-2">3</span>
+        <span class="card-title">Tarmoq diagnostikasi: ping, traceroute, DNS, DHCP</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">🛠️ Diagnostika vositalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>ping</strong> — Xostning tarmoqda mavjudligini tekshiradi, ICMP so'rovi yuboradi, kechikishni o'lchaydi</li>
+              <li><strong>traceroute / tracert</strong> — Paketning marshrutini kuzatadi, har bir tugunda kechikishni ko'rsatadi</li>
+              <li><strong>nslookup</strong> — DNS yozuvlarini tekshiradi (A, MX, CNAME); domen IP manzilini topadi</li>
+              <li><strong>netstat</strong> — Faol tarmoq ulanishlari va portlarni ko'rsatadi</li>
+              <li><strong>ipconfig (Win) / ifconfig (Linux)</strong> — IP, tarmoq niqobi, shlyuz, DNS serverlarini ko'rsatadi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 DNS — Domain Name System</div>
+          <div class="content-text">
+            <p><strong>DNS</strong> — Domen nomlarini IP manzillarga aylantiruvchi taqsimlangan tizim</p>
+            <p><strong>DNS yozuvlar:</strong> A (IPv4), AAAA (IPv6), MX (pochta), CNAME (alias)</p>
+            <p><strong>Rezolving jarayoni (8 qadam):</strong> Foydalanuvchi → Rekursiv DNS → Root server → TLD server → Name server → IP manzil → Brauzer</p>
+            <p><strong>DNS Server turlari:</strong> Rekursiv, Avtoritativ, Root, TLD</p>
+            <p>Dunyo bo'ylab <strong>13 ta root server</strong> guruhi mavjud</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔄 DHCP (Dynamic Host Configuration Protocol)</div>
+          <div class="content-text">
+            <p><strong>DHCP</strong> — IP manzillarni avtomatik ravishda tayinlovchi protokol</p>
+            <p><strong>DORA jarayoni:</strong></p>
+            <ol>
+              <li><strong>D</strong>iscover — Qurilma DHCP-server qidiradi</li>
+              <li><strong>O</strong>ffer — Server IP taklif qiladi</li>
+              <li><strong>R</strong>equest — Mijoz IP ni qabul qiladi</li>
+              <li><strong>A</strong>cknowledge — Server tasdiqlaydi</li>
+            </ol>
+            <p><strong>Beriladigan parametrlar:</strong> IP manzil, Kichik tarmoq niqobi, Birlamchi shlyuz, DNS serverlar</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🏛️ Tarmoq arxitekturasi turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>3-Tier</strong> — Yadro + Agregat + Kirish; yirik korporativ tarmoqlar</li>
+              <li><strong>2-Tier</strong> — Yadro + Kirish; kichik/o'rta korxonalar</li>
+              <li><strong>Spine-Leaf</strong> — Zamonaviy ma'lumotlar markazi; past kechikish</li>
+              <li><strong>SOHO</strong> — Kichik ofis/uy ofisi; oddiy qurilmalar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-2">4</span>
+        <span class="card-title">WLAN — Simsiz tarmoqlar (Wi-Fi)</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📡 IEEE 802.11 Standartlar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>802.11a</strong> (1999) — 5 GHz, 54 Mbit/s</li>
+              <li><strong>802.11b</strong> (1999) — 2.4 GHz, 11 Mbit/s, keng tarqalgan</li>
+              <li><strong>802.11g</strong> (2003) — 2.4 GHz, 54 Mbit/s, 802.11b bilan mos</li>
+              <li><strong>802.11n</strong> (2009) — MIMO, 600 Mbit/s, 2.4+5 GHz</li>
+              <li><strong>802.11ac</strong> (2013) — 5 GHz, 6.9 Gbit/s, Wi-Fi 5</li>
+              <li><strong>802.11ax (Wi-Fi 6)</strong> (2019) — OFDMA + MU-MIMO, 10.5 Gbit/s</li>
+              <li><strong>802.11be (Wi-Fi 7)</strong> (2024) — 320 MHz kanal, 4096-QAM, MLO</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔧 WLAN komponentlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>AP (Access Point)</strong> — Kirish nuqtasi: simsiz va simli orasida ko'prik</li>
+              <li><strong>WLAN Controller</strong> — Ko'p AP larni markazlashgan boshqarish</li>
+              <li><strong>Mijoz qurilmalari</strong> — Noutbuk, smartfon, IoT qurilmalari</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📶 Antennalar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Omnidirectional</strong> — 360° barcha tomonlarga signal; ofis, uy</li>
+              <li><strong>Directional (yo'naltirilgan)</strong> — Ma'lum yo'nalishda; ikkita bino o'rtasida</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 Topologiya va BSS/ESS</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Infratuzilma rejimi</strong> — AP orqali; odatiy tarmoq</li>
+              <li><strong>Ad-hoc (IBSS)</strong> — AP siz qurilmalar to'g'ridan-to'g'ri</li>
+              <li><strong>BSS</strong> (Basic Service Set) — 1 AP + ulanган qurilmalar</li>
+              <li><strong>ESS</strong> (Extended Service Set) — Bir necha BSS birga; roaming imkoniyati</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📻 Kanallar va chastotalar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>2.4 GHz</strong> — 11-14 kanal, faqat 3 ta qoplamaydigan (1, 6, 11), ko'p interferensiya</li>
+              <li><strong>5 GHz</strong> — 24+ kanal, kam interferensiya, tavsiya etiladi</li>
+              <li><strong>Channel Bonding</strong> — Kanallarni birlashtirish: 40/80/160 MHz</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔐 WLAN Xavfsizlik protokollari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>WEP</strong> — Birinchi standart; ZAIF, eskirgan</li>
+              <li><strong>WPA</strong> — TKIP; vaqtinchalik yechim</li>
+              <li><strong>WPA2</strong> — AES shifrlash; keng tarqalgan; KRACK zaiflik</li>
+              <li><strong>WPA3</strong> (2018) — SAE, OWE; eng xavfsiz</li>
+            </ul>
+            <p><strong>Autentifikatsiya:</strong> PSK (Pre-Shared Key) yoki 802.1X (RADIUS + EAP)</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔗 AP bilan bog'lanish bosqichlari</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Skanerlash</strong> — Faol (Probe Request/Response) yoki Passiv (Beacon)</li>
+              <li><strong>Autentifikatsiya</strong> — WPA2/WPA3</li>
+              <li><strong>Assotsiatsiya</strong> — BSSID va parametrlar olish</li>
+              <li><strong>IP manzil olish</strong> — DHCP server orqali</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📡 CSMA/CA</div>
+          <div class="content-text">
+            <p>Simsiz tarmoqlarda to'qnashuvlarning oldini olish mexanizmi. Kanal bo'sh bo'lsa uzatish boshlaydi, band bo'lsa tasodifiy kutadi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-2">5</span>
+        <span class="card-title">Tarmoqni o'rganish vositalari va traffic tahlili</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📚 Kitoblar va kurslar</div>
+          <div class="content-text">
+            <ul>
+              <li>Network Warrior — Gary A. Donahue</li>
+              <li>Computer Networks — Andrew S. Tanenbaum</li>
+              <li>CCNA Cheatsheet va Network Fundamentals</li>
+              <li><strong>Cisco Networking Academy</strong> (netacad.com)</li>
+              <li>Coursera, Udemy</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🖥️ Simulyatorlar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Cisco Packet Tracer</strong> — Talabalar uchun eng qulay, vizualizatsiya</li>
+              <li><strong>GNS3</strong> — Real Cisco OS; virtual + jismoniy qurilmalar</li>
+              <li><strong>EVE-NG</strong> — Cisco, Juniper va boshqalar; bulutli va lokal</li>
+              <li><strong>Cisco VIRL</strong> — Rasmiy Cisco platformasi</li>
+              <li><strong>eNSP</strong> — Huawei qurilmalar emulyatori</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔍 Trafikni tahlil qilish</div>
+          <div class="content-text">
+            <p><strong>Trafikni tinglash</strong> — tarmoq orqali uzatilayotgan ma'lumotlarni qo'lga kiritish</p>
+            <ul>
+              <li><strong>Wireshark</strong> — GUI, real vaqt paket tahlili, ko'p protokollar</li>
+              <li><strong>tcpdump</strong> — Buyruq qatori, Linux/macOS, IP/port bo'yicha filtrlash</li>
+            </ul>
+            <p><strong>Filtr misollari:</strong></p>
+            <ul>
+              <li><code>ip.addr == 192.168.1.1</code> — IP bo'yicha filtrlash</li>
+              <li><code>tcp.port == 80</code> — HTTP trafik</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🖥️ Sinf boshqaruvi dasturlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>NetSupport School</strong> — Ekranlar kuzatish, kursor boshqarish, bloklash</li>
+              <li><strong>LanAgent</strong> — Masofaviy kuzatish, internet filtrlash</li>
+              <li><strong>Net Control 2</strong> — Ekran namoyish, masofaviy yordam</li>
+              <li><strong>Veyon</strong> — Bepul, ochiq kodli; Windows/Linux/macOS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+</div><!-- /module 2 -->
+
+<!-- ======= MODUL 3 ======= -->
+<div class="module-section" data-module="mod3">
+  <div class="module-header">
+    <span class="module-badge mod-3">3-Modul</span>
+    <span class="module-title">Kiberxavfsizlik (Cyber Security)</span>
+    <span class="lesson-count">5 dars</span>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card" data-module="mod3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-3">1</span>
+        <span class="card-title">Kiberxavfsizlik asoslari va Hackerlar turlari</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Kiberxavfsizlik nima?</div>
+          <div class="content-text">
+            <p><strong>Kiberxavfsizlik</strong> — axborot tizimlari, tarmoqlar, qurilmalar va ma'lumotlarni zararli hujumlardan himoya qilishga qaratilgan amaliyot. Asosiy maqsad: axborotni ruxsatsiz kirish, o'g'irlash, o'zgartirish yoki yo'q qilishdan himoya qilish.</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">⚪ White Hat (Oq qalpoqli) Hackerlar</div>
+          <div class="content-text">
+            <p>Axloqli xavfsizlik mutaxassislari. Tizim egasi ruxsati bilan ishlaydi.</p>
+            <ul>
+              <li>Axloqiy xulq-atvor</li>
+              <li>Ruxsat etilgan kirish</li>
+              <li>Faoliyati: Penetration testing, zaifliklarni baholash, ijtimoiy muhandislik sinovi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">⚫ Black Hat (Qora qalpoqli) Hackerlar</div>
+          <div class="content-text">
+            <p>Noqonuniy, zararli maqsadlar. Tizimga ruxsatsiz kiradi.</p>
+            <ul>
+              <li>Fishing, Malware, Ransomware, DDoS, SQL injection</li>
+              <li>Dark web orqali ishlaydi</li>
+              <li>Misol: Kevin Mitnik, Albert Gonzalez</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">⬛ Gray Hat (Kulrang qalpoqli) Hackerlar</div>
+          <div class="content-text">
+            <p>Oq va qora o'rtasida. Ruxsatsiz kirishi mumkin, lekin zarar yetkazmaydi.</p>
+            <ul>
+              <li>2013 — Khalil Shreateh Zuckerberg sahifasiga post qo'ydi</li>
+              <li>2017 — Keen Security Lab Tesla zaifligini topdi</li>
+              <li>Marcus Hutchins — WannaCry ni to'xtatdi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🗓️ Tarixdagi birinchi kiberhujum</div>
+          <div class="content-text">
+            <p><strong>1988 — Morris Qurt Hujumi</strong>: MIT talabasi Robert Morris; kompyuterlarni ortiqcha yukladi, minglab kompyuterlarga zarar yetkazdi</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">💻 Kiberxavfsizlik uchun OS lar</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Kali Linux</strong> — Eng ommabop, maxfiylik, minimal talablar</li>
+              <li><strong>Qubes OS</strong> — Ko'p qatlamli himoya</li>
+              <li><strong>Tails</strong> — Internet anonimlik</li>
+              <li><strong>Windows</strong> — Moslashtirilgan versiyalar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-3">2</span>
+        <span class="card-title">OS o'rnatish va ma'lumotlarni himoya qilish</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">💻 Windows tizim talablari</div>
+          <div class="content-text">
+            <p><strong>Windows 10:</strong> CPU ≥1 GHz, RAM 1/2 GB (32/64 bit), Disk 16/20 GB, DirectX 9+</p>
+            <p><strong>Windows 11:</strong> CPU 64-bit ≥1 GHz (2 yadro+), RAM ≥4 GB, Disk ≥64 GB, UEFI+Secure Boot, TPM 2.0, DirectX 12, Screen HD (720p)</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🐧 Linux / Kali Linux tizim talablari</div>
+          <div class="content-text">
+            <p><strong>Linux (umumiy):</strong> CPU ≥1 GHz, RAM ≥512 MB (tavsiya: 2 GB), Disk ≥5 GB</p>
+            <p><strong>Kali Linux:</strong> CPU ≥1 GHz (tavsiya: 2 GHz 2-yadro), RAM min 2 GB (tavsiya: 4 GB), Disk min 20 GB (tavsiya: 50 GB)</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔐 Ma'lumotlarni himoya qilish usullari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Arxivlash</strong> — Fayl siqish, parol bilan himoya; joy tejash; lekin to'liq xavfsizlik ta'minlamaydi</li>
+              <li><strong>Shifrlash (Encryption)</strong> — Ma'lumotlarni maxfiy shaklga aylantirish; maxsus kalit kerak; eng ishonchli usul</li>
+              <li><strong>Office hujjat himoyasi</strong> — Word/Excel da parol</li>
+              <li><strong>Steganografiya (Steganography)</strong> — Ma'lumotlarni rasm/audio/video ichida yashirish; qo'shimcha himoya sifatida</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">💡 Xulosa: 3 usul taqqoslash</div>
+          <div class="content-text">
+            <p><strong>Arxivlash</strong> — tashkil qilish + joy tejash uchun; lekin yetarli xavfsizlik yo'q</p>
+            <p><strong>Shifrlash</strong> — eng ishonchli himoya (saqlashda, uzatishda, ishlatishda)</p>
+            <p><strong>Steganografiya</strong> — yashirinlik beradi; shifrlash bilan birga ishlatilganda kuchli</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-3">3</span>
+        <span class="card-title">Kiber hujum turlari va oqibatlari</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">⚠️ Kiber hujum turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Malware (Zararli dastur)</strong> — Virus, troyan, qurt; spam email orqali</li>
+              <li><strong>Phishing (Fishing)</strong> — Soxta xabarlar orqali parol/kredit karta o'g'irlash</li>
+              <li><strong>Ransomware</strong> — Ma'lumotlarni shifrlash + to'lov talab; 2017 WannaCry</li>
+              <li><strong>DoS/DDoS</strong> — Tizimni ortiqcha so'rovlar bilan to'ldirish; 2016 Dyn hujumi</li>
+              <li><strong>Kiber josuslik</strong> — Maxfiy ma'lumotlarni o'g'irlash; APT28 guruhi</li>
+              <li><strong>Man-in-the-Middle (MitM)</strong> — Aloqa kanalini ushlab qolish</li>
+              <li><strong>Brute Force</strong> — Parolni sinab topish</li>
+              <li><strong>Spyware</strong> — Yashirin kuzatish; Keylogger</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">💥 Kiberhujumlar oqibatlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Ma'lumotlar sizib chiqishi:</strong> 2013 Yahoo — 3 mlrd hisob; Himoya: shifrlash + MFA</li>
+              <li><strong>Moliyaviy yo'qotishlar:</strong> 2021 Colonial Pipeline — $4.4 mln to'lov; Himoya: zaxira nusxalar</li>
+              <li><strong>Obro'sizlanish:</strong> 2017 Equifax — 147 mln ma'lumot; Himoya: xavfsizlik auditi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-3">4</span>
+        <span class="card-title">OSINT, Deep Web, Dark Web va brauzerlar</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">🔍 OSINT nima?</div>
+          <div class="content-text">
+            <p><strong>OSINT</strong> (Open Source Intelligence) — Ochiq va ommaviy manbalardan ma'lumotlarni to'plash va tahlil qilish jarayoni.</p>
+            <p>Sohalari: Kiberxavfsizlik, qonun ijrosi, jurnalistika, biznes razvedka</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 OSINT manbalari</div>
+          <div class="content-text">
+            <ul>
+              <li>Ijtimoiy tarmoqlar (Facebook, Twitter, LinkedIn)</li>
+              <li>Veb-saytlar va bloglar</li>
+              <li>Hukumat ma'lumotlari</li>
+              <li>DNS ma'lumotlari</li>
+              <li>Yangiliklar va OAV</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🛠️ OSINT vositalari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Maltego</strong> — Bog'liqliklarni vizual tahlil</li>
+              <li><strong>Shodan</strong> — Internetga ulangan qurilmalarni topish</li>
+              <li><strong>theHarvester</strong> — Email, subdomen, IP topish</li>
+              <li><strong>Google Dorks</strong> — Aniq qidiruv texnikasi</li>
+              <li><strong>Spiderfoot</strong> — Avtomatik OSINT</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌑 Internet qatlamlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Surface Web</strong> — Oddiy qidiruv tizimlari topadi</li>
+              <li><strong>Deep Web</strong> — Qidiruv tizimlari topmaydi; bank hisob, shaxsiy email, tibbiy yozuvlar</li>
+              <li><strong>Darknet</strong> — Tor, I2P, Freenet orqali kiriladi; anonimlik va maxfiylik</li>
+              <li><strong>Dark Web</strong> — Darknetning bir qismi; Tor brauzer kerak</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🌐 Brauzerlar taqqoslash</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Firefox</strong> — Ochiq manbali, yuqori maxfiylik, ko'p plagin</li>
+              <li><strong>Tor</strong> — Anonimlik uchun; Dark Web ga kirish; cenzuradan himoya</li>
+              <li><strong>Brave</strong> — Reklamalar va kuzatuvchilarni bloklaydi; Tor integratsiya</li>
+              <li><strong>Chrome</strong> — Keng kengaytmalar, tez, lekin ma'lumot to'playdi</li>
+              <li><strong>Edge</strong> — Windows uchun standart, Chromium asosida</li>
+              <li><strong>Yandex</strong> — Turbo rejim, Yandex xizmatlari integratsiya</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔒 Tor brauzer xususiyatlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>HTTPS Everywhere</strong> — HTTPS shifrlashni ta'minlaydi</li>
+              <li><strong>NoScript</strong> — JavaScript avtomatik bloklaydi</li>
+              <li><strong>Torbutton</strong> — Tor tarmog'ini boshqarish</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-module="mod3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="lesson-num ln-3">5</span>
+        <span class="card-title">Phishing — Baliq ovi texnikasi va himoya</span>
+        <span class="card-toggle">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-item">
+          <div class="section-title">📌 Phishing nima?</div>
+          <div class="content-text">
+            <p><strong>Phishing</strong> — Kiberhujumning bir turi: xakerlar ijtimoiy muhandislik usullari orqali foydalanuvchilarni aldab, shaxsiy yoki moliyaviy ma'lumotlarini o'g'irlashga harakat qiladi.</p>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📧 Phishing 3 asosiy xususiyati</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Ijtimoiy muhandislik (Social Engineering)</strong> — Psixologik zaifliklardan foydalanish; ishonchli manba sifatida ko'rinish; favqulodda holatlar yaratish</li>
+              <li><strong>Elektron pochta va xabarlar</strong> — Soxta email, shoshilinch til, zararli havolalar</li>
+              <li><strong>Ma'lumotlarni o'g'irlash (Credential Theft)</strong> — Soxta veb-saytga yo'naltirish, login/parol/kredit karta olish</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">📱 Phishing turlari</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>Email Phishing</strong> — Soxta email; bank, ijtimoiy tarmoq nomi bilan</li>
+              <li><strong>SMS Phishing (Smishing)</strong> — SMS orqali soxta taklif/yutuq</li>
+              <li><strong>Social Media Phishing</strong> — Soxta akkauntlar, do'st kabi ko'rinish</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🚩 7 ta Qizil bayroq (Red Flags)</div>
+          <div class="content-text">
+            <ol>
+              <li><strong>Shubhali jo'natuvchi</strong> — Noto'g'ri email manzil (amazn.com, amz0n.com)</li>
+              <li><strong>Umumiy salomlar</strong> — "Hurmatli foydalanuvchi" (ism yo'q)</li>
+              <li><strong>Shoshilinchlik/Tahdid</strong> — "Tezda javob bering!", "Hisobingiz bloklanadi!"</li>
+              <li><strong>Notanish havolalar</strong> — Kursor olib borganda URL tekshiring</li>
+              <li><strong>Shaxsiy ma'lumot so'rovi</strong> — Parol, kredit karta, sug'urta raqami</li>
+              <li><strong>Kutilmagan qo'shimchalar</strong> — Noma'lum fayllarni ochmang</li>
+              <li><strong>Juda yaxshi taklif</strong> — "1 mln so'm yutdingiz!" — firibgarlik alomati</li>
+            </ol>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🛡️ Phishingdan himoya</div>
+          <div class="content-text">
+            <ul>
+              <li>Elektron pochta manzilini diqqat bilan tekshiring</li>
+              <li>Havolalarni to'g'ridan-to'g'ri bosmasdan URL tekshiring</li>
+              <li>Shaxsiy ma'lumotlarni email/SMS orqali bermang</li>
+              <li>Ko'p omilli autentifikatsiya (MFA) yoqing</li>
+              <li>Antivirus dasturlar ishlatish</li>
+              <li>Imlo/grammatik xatolarni e'tibor bering</li>
+              <li>Shoshilinchlikka tushmaslik</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-title">🔴 Windows OS xavfsizligini chetlab o'tish usullari (eslatma)</div>
+          <div class="content-text">
+            <ul>
+              <li><strong>USB Flash Drive</strong> — Zararli dasturli USB</li>
+              <li><strong>WinPE</strong> — Windows Preinstallation Environment</li>
+              <li><strong>Ventoy</strong> — Bir necha OS da USB</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+</div><!-- /module 3 -->
+
+<div id="noResults" class="no-results hidden">
+  <div class="no-results-icon">🔎</div>
+  <h3>Hech narsa topilmadi</h3>
+  <p style="margin-top:0.5rem; color: #94a3b8;">Boshqa kalit so'z bilan urinib ko'ring</p>
+</div>
+
+</main>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const resultCount = document.getElementById('resultCount');
+const noResults = document.getElementById('noResults');
+const filterBtns = document.querySelectorAll('.filter-btn');
+let activeFilter = 'all';
+
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+function highlight(text, query) {
+  if (!query) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+}
+
+function searchAndFilter() {
+  const query = searchInput.value.trim().toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  const sections = document.querySelectorAll('.module-section');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const modulMatch = activeFilter === 'all' || card.dataset.module === activeFilter;
+    if (!modulMatch) {
+      card.classList.add('hidden');
+      return;
+    }
+
+    if (!query) {
+      card.classList.remove('hidden');
+      const header = card.querySelector('.card-header');
+      const body = card.querySelector('.card-body');
+      restoreText(card);
+      card.classList.remove('open');
+      visibleCount++;
+      return;
+    }
+
+    const titleEl = card.querySelector('.card-title');
+    const bodyEl = card.querySelector('.card-body');
+    const originalTitle = titleEl.getAttribute('data-original') || titleEl.textContent;
+    const originalBody = bodyEl.getAttribute('data-original') || bodyEl.innerHTML;
+
+    if (!titleEl.getAttribute('data-original')) {
+      titleEl.setAttribute('data-original', titleEl.textContent);
+      bodyEl.setAttribute('data-original', bodyEl.innerHTML);
+    }
+
+    const fullText = originalTitle.toLowerCase() + ' ' + bodyEl.textContent.toLowerCase();
+    if (fullText.includes(query)) {
+      card.classList.remove('hidden');
+      card.classList.add('open');
+      titleEl.innerHTML = highlight(originalTitle, query);
+      bodyEl.innerHTML = highlight(originalBody, query);
+      visibleCount++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  sections.forEach(section => {
+    if (activeFilter !== 'all' && section.dataset.module !== activeFilter) {
+      section.classList.add('hidden');
+      return;
+    }
+    const visibleCards = section.querySelectorAll('.card:not(.hidden)');
+    section.classList.toggle('hidden', visibleCards.length === 0);
+  });
+
+  noResults.classList.toggle('hidden', visibleCount > 0);
+
+  if (query) {
+    resultCount.textContent = visibleCount === 0 ? 'Hech narsa topilmadi' : `${visibleCount} ta dars topildi`;
+  } else {
+    resultCount.textContent = '';
+  }
+}
+
+function restoreText(card) {
+  const titleEl = card.querySelector('.card-title');
+  const bodyEl = card.querySelector('.card-body');
+  if (titleEl.getAttribute('data-original')) titleEl.innerHTML = titleEl.getAttribute('data-original');
+  if (bodyEl.getAttribute('data-original')) bodyEl.innerHTML = bodyEl.getAttribute('data-original');
+}
+
+searchInput.addEventListener('input', searchAndFilter);
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    searchAndFilter();
+  });
+});
+
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    searchInput.value = '';
+    searchAndFilter();
+  }
+});
+</script>
+</body>
+</html>
